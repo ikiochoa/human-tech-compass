@@ -1,0 +1,26 @@
+---
+// The compass mark, drawn with straight lines. size = width in px.
+interface Props { size?: number; label?: string }
+const { size = 28, label } = Astro.props;
+---
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 300 300"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  class="compass"
+>
+  <circle cx="150" cy="150" r="140" fill="none" stroke="var(--ring)" stroke-width="8" />
+  {size > 100 && <circle cx="150" cy="150" r="104" fill="none" stroke="var(--ring)" stroke-width="2" />}
+  {size > 100 && <>
+    <line x1="150" y1="2" x2="150" y2="36" stroke="var(--paper)" stroke-width="4" />
+    <line x1="150" y1="264" x2="150" y2="298" stroke="var(--ring)" stroke-width="4" />
+    <line x1="2" y1="150" x2="36" y2="150" stroke="var(--ring)" stroke-width="4" />
+    <line x1="264" y1="150" x2="298" y2="150" stroke="var(--ring)" stroke-width="4" />
+  </>}
+  <path d="M150 56 L166 150 L150 244 L134 150 Z" fill="var(--ring)" />
+  <path class="needle" d="M150 56 L166 150 L134 150 Z" fill="var(--marigold)" />
+  <circle cx="150" cy="150" r="7" fill="var(--paper)" />
+</svg>

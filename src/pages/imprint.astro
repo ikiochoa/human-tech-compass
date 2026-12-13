@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { business } from '../data/site';
+---
+<Base title="Imprint" description="Legal information about Human Tech Compass, by Laura Ochoa.">
+  <div class="page">
+    <p class="eyebrow">Imprint</p>
+    <h1>Imprint</h1>
+    <dl class="details">
+      <dt>Business</dt><dd>{business.fullName}</dd>
+      <dt>Legal form</dt><dd>{business.legalForm}</dd>
+      <dt>Owner</dt><dd>{business.owner}</dd>
+      <dt>Address</dt><dd>{business.address}</dd>
+      <dt>Email</dt><dd><a href={`mailto:${business.email}`}>{business.email}</a></dd>
+    </dl>
+    <h2>Liability</h2>
+    <p>
+      I check the content of this website carefully, but I can't guarantee that it is complete, correct or up to date.
+      I am not responsible for the content of external websites linked from here.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .details { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 2rem; margin: 2rem 0 0; padding: 1.5rem; border-left: 6px solid var(--marigold); background: var(--tint); }
+  .details dt { color: var(--muted); }
+  .details dd { margin: 0; font-weight: 500; }
+</style>
