@@ -1,0 +1,156 @@
+---
+import Analytics from '../components/Analytics.astro';
+import Compass from '../components/Compass.astro';
+import { business } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title,
+  description = 'Consulting, tech advice and coaching by Laura Ochoa in Zurich. People first, then technology.',
+} = Astro.props;
+const base = import.meta.env.BASE_URL;
+const home = Astro.url.pathname === base;
+// On the home page the menu scrolls to sections; elsewhere it goes back to them.
+const to = (id: string) => (home ? `#${id}` : `${base}#${id}`);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title ? `${title} · ${business.fullName}` : `${business.fullName} · Zurich`}</title>
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap"
+      rel="stylesheet"
+    />
+    <Analytics />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="wrap" aria-label="Main">
+        <a class="wordmark" href={base}><Compass size={28} /><span>{business.name}<span class="byline">{business.byline}</span></span></a>
+        <div class="links">
+          <a href={to('services')}>Services</a>
+          <a href={to('how')}>How I work</a>
+          <a href={to('about')}>About Laura</a>
+          <a class="cta" href={to('contact')}>Let's talk</a>
+        </div>
+      </nav>
+      <slot name="hero" />
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>{business.fullName} · {business.address}</span>
+        <span class="footer-links">
+          <a href={`${base}about-this/`}>About this site</a>
+          <a href={`${base}privacy/`}>Privacy</a>
+          <a href={`${base}imprint/`}>Imprint</a>
+          <a href={business.linkedin}>LinkedIn</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  /* True North: night blue and marigold from lauraochoa.ch's Mercado palette, used calmly. */
+  :root {
+    --night: #1f1147;
+    --marigold: #ffb300;
+    --teal: #00796b;
+    --purple: #5e35b1;
+    --pink: #d81b60;
+    --paper: #f6f2ff;
+    --ring: #4a3d85;
+    --soft: #c9c1e6;
+    --tint: #f3f0fa;
+    --muted: #574d78;
+    --line: #e6e1ef;
+    --max: 70rem;
+    --display: 'Fraunces', Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: var(--night);
+    background: #fff;
+    line-height: 1.6;
+    font-size: 1.0625rem;
+  }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.12; margin: 0; }
+  a { color: var(--night); }
+  a:hover { color: var(--teal); }
+  :focus-visible { outline: 3px solid var(--marigold); outline-offset: 3px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 2rem; }
+  .eyebrow {
+    margin: 0 0 0.75rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .button {
+    display: inline-block;
+    padding: 0.95rem 1.6rem;
+    font-weight: 700;
+    text-decoration: none;
+    background: var(--marigold);
+    color: var(--night);
+    border: 1.5px solid var(--marigold);
+  }
+  .button:hover { background: var(--paper); border-color: var(--paper); color: var(--night); }
+  .button.ghost { background: transparent; color: var(--paper); border-color: var(--paper); font-weight: 500; }
+  .button.ghost:hover { background: var(--paper); color: var(--night); }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 1rem; top: 1rem; background: #fff; padding: 0.5rem 1rem; z-index: 10; }
+
+  .site-header { background: var(--night); color: var(--paper); }
+  .site-header nav {
+    display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between;
+    padding-top: 1.5rem; padding-bottom: 1.5rem;
+  }
+  .wordmark {
+    display: flex; align-items: center; gap: 0.75rem;
+    color: var(--paper); text-decoration: none;
+    font-family: var(--display); font-weight: 700; font-size: 1.35rem;
+  }
+  .wordmark .compass { --ring: #8f84c4; flex: none; }
+  .wordmark > span { display: flex; flex-direction: column; line-height: 1.1; }
+  .wordmark .byline { font-family: 'DM Sans', system-ui, sans-serif; font-weight: 500; font-size: 0.8rem; color: var(--soft); }
+  .site-header .links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; font-weight: 500; font-size: 0.95rem; }
+  .site-header .links a { color: var(--paper); text-decoration: none; }
+  .site-header .links a:hover { color: var(--marigold); }
+  .site-header .links .cta { background: var(--marigold); color: var(--night); padding: 0.6rem 1.1rem; }
+  .site-header .links .cta:hover { background: var(--paper); color: var(--night); }
+
+  .site-footer { background: var(--night); color: #b8afd6; font-size: 0.9rem; }
+  .site-footer .wrap {
+    display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between;
+    padding-top: 1.5rem; padding-bottom: 2.5rem; border-top: 1px solid #322761;
+  }
+  .site-footer a { color: #b8afd6; }
+  .site-footer a:hover { color: var(--marigold); }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+
+  /* Simple text pages (privacy, imprint, about this site). */
+  .page { max-width: 46rem; margin: 0 auto; padding: 4.5rem 2rem 5rem; }
+  .page h1 { font-size: clamp(2.2rem, 5vw, 3rem); margin-bottom: 1rem; }
+  .page h2 { font-size: 1.5rem; margin: 2.5rem 0 0.75rem; }
+  .page .lead { font-size: 1.2rem; color: var(--muted); }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.9rem; }
+</style>

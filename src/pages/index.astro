@@ -1,0 +1,140 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Compass from '../components/Compass.astro';
+import { business, services, steps } from '../data/site';
+import laura from '../assets/laura.jpg';
+---
+<Base>
+  <div slot="hero" class="wrap hero">
+    <div class="hero-text">
+      <p class="eyebrow">Consulting · Tech advice · Coaching</p>
+      <h1>Find your direction<br /> in a world full of tech.</h1>
+      <p class="lead">
+        I help people and small teams make calm, clear decisions about data and technology, and I stay beside you
+        while you get there.
+      </p>
+      <p class="actions">
+        <a class="button" href="#contact">Book a first conversation</a>
+        <a class="button ghost" href="#services">See how I can help</a>
+      </p>
+    </div>
+    <div class="hero-mark"><Compass size={300} label="A compass with its needle pointing north" /></div>
+  </div>
+
+  <section id="services" class="wrap block">
+    <p class="eyebrow">Services</p>
+    <h2>Three ways to work together</h2>
+    <div class="services">
+      {services.map((s) => (
+        <article>
+          <p class="point" aria-hidden="true">{s.point}</p>
+          <h3>{s.title}</h3>
+          <p class="who">{s.who}</p>
+          <p>{s.summary}</p>
+          <ul>{s.items.map((item) => <li>{item}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <div class="wrap block">
+      <p class="eyebrow">How I work</p>
+      <h2>People first, then technology</h2>
+      <ol class="steps">
+        {steps.map((step, i) => (
+          <li>
+            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="about" class="wrap block about">
+    <Image src={laura} alt="Laura Ochoa" widths={[360, 720]} sizes="(max-width: 700px) 100vw, 360px" class="photo" />
+    <div>
+      <p class="eyebrow">About Laura</p>
+      <h2>An engineer who cares more about people than about tech.</h2>
+      <p class="lead">
+        Telematics engineer from Mexico, 16 years in Switzerland. ETH Zurich, Swisscom, notime and Digitec Galaxus,
+        where I co-led a data team for order management, finance and fraud. I work in {business.languages}.
+      </p>
+      <p><a class="more" href={business.personalSite}>Read my full story on lauraochoa.ch →</a></p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div>
+        <h2>Not sure where to start?</h2>
+        <p class="lead">Write me a few lines. The first conversation is free, and just about finding out if I can help.</p>
+      </div>
+      <a class="button" href={`mailto:${business.email}`}>{business.email}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: flex; flex-wrap: wrap; gap: 3rem 4rem; align-items: center;
+    padding-top: 4rem; padding-bottom: 6rem;
+  }
+  .hero-text { flex: 999 1 30rem; min-width: 0; }
+  .hero .eyebrow { color: var(--marigold); }
+  .hero h1 { font-size: clamp(2.5rem, 6vw, 3.9rem); line-height: 1.05; }
+  .hero .lead { margin: 1.75rem 0 0; font-size: 1.25rem; color: var(--soft); max-width: 35rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 1rem; margin: 2.5rem 0 0; }
+  .hero-mark { flex: 1 1 14rem; max-width: 300px; }
+  @media (max-width: 700px) {
+    .hero-mark { display: none; }
+    .hero h1 br { display: none; }
+  }
+  .hero-mark :global(svg) { width: 100%; height: auto; }
+  .hero-mark :global(.needle) { transform-origin: 150px 150px; animation: settle 2.4s ease-out both; }
+  @keyframes settle {
+    0% { transform: rotate(-70deg); }
+    45% { transform: rotate(22deg); }
+    70% { transform: rotate(-8deg); }
+    100% { transform: rotate(0); }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero-mark :global(.needle) { animation: none; } }
+
+  .block { padding-top: 6rem; padding-bottom: 5rem; }
+  h2 { font-size: clamp(2rem, 4vw, 2.5rem); margin-bottom: 3rem; max-width: 44rem; }
+  .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); border-top: 2px solid var(--night); }
+  .services article { padding: 2rem 2rem 2rem 0; }
+  .services article + article { border-left: 1px solid var(--line); padding-left: 2rem; }
+  @media (max-width: 860px) {
+    .services article, .services article + article { border-left: 0; padding-left: 0; border-bottom: 1px solid var(--line); }
+  }
+  .point { margin: 0; font-family: var(--display); font-weight: 700; color: var(--teal); }
+  .services h3 { font-size: 1.65rem; margin: 0.4rem 0 0.25rem; }
+  .who { margin: 0 0 0.75rem; font-weight: 700; font-size: 0.9rem; color: var(--purple); }
+  .services p, .services li { color: var(--muted); }
+  .services ul { padding-left: 1.1rem; margin: 1rem 0 0; }
+  .services li { margin-bottom: 0.35rem; }
+
+  .how { background: var(--tint); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+  .num { font-family: var(--display); font-weight: 700; font-size: 2.75rem; color: var(--purple); }
+  .steps h3 { font-family: 'DM Sans', system-ui, sans-serif; font-size: 1.2rem; margin: 0.5rem 0; }
+  .steps p { margin: 0; color: var(--muted); }
+
+  .about { display: flex; flex-wrap: wrap; gap: 3.5rem; align-items: center; }
+  .about :global(.photo) { flex: 1 1 16rem; max-width: 360px; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .about > div { flex: 999 1 26rem; min-width: 0; }
+  .about h2 { margin-bottom: 1.25rem; font-size: clamp(1.8rem, 3.5vw, 2.25rem); }
+  .about .lead { color: var(--muted); font-size: 1.15rem; }
+  .more { font-weight: 700; }
+
+  .contact { background: var(--night); color: var(--paper); }
+  .contact .wrap { display: flex; flex-wrap: wrap; gap: 2.5rem; justify-content: space-between; align-items: flex-end; padding-top: 5.5rem; padding-bottom: 5.5rem; }
+  .contact .wrap > div { flex: 999 1 28rem; }
+  .contact h2 { margin-bottom: 1rem; font-size: clamp(2.2rem, 5vw, 2.75rem); }
+  .contact .lead { margin: 0; color: var(--soft); font-size: 1.2rem; }
+  .contact .button { font-size: 1.05rem; }
+</style>

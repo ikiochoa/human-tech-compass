@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { business } from '../data/site';
+---
+<Base title="About this site" description="How the website of Human Tech Compass, by Laura Ochoa, is built.">
+  <div class="page">
+    <p class="eyebrow">About this site</p>
+    <h1>How this website is built</h1>
+    <p class="lead">A small, fast website without cookies or ads, built together with Claude, an AI assistant, through reviewed changes on GitHub.</p>
+
+    <h2>Tech stack</h2>
+    <ul>
+      <li><strong>Astro</strong>: turns the pages into plain, fast HTML. No heavy JavaScript.</li>
+      <li><strong>GitHub</strong>: keeps the code and every change, each one reviewed before it goes live.</li>
+      <li><strong>GitHub Pages</strong>: hosts the site for free, published automatically by GitHub Actions.</li>
+      <li><strong>Infomaniak</strong>: the domain humantechcompass.com and my email, from a Swiss provider.</li>
+      <li><strong>Umami</strong>: anonymous visitor statistics without cookies (see <a href="../privacy/">Privacy</a>).</li>
+      <li><strong>Fraunces and DM Sans</strong>: the fonts, from Google Fonts.</li>
+    </ul>
+
+    <h2>The design</h2>
+    <p>
+      The colours come from my personal site, <a href={business.personalSite}>lauraochoa.ch</a>, inspired by Mexican
+      markets, here in a calmer version: night blue for depth, and marigold for the compass needle that points the way.
+    </p>
+  </div>
+</Base>
